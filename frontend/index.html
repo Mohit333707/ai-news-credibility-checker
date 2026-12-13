@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI News Credibility Checker</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>AI News Credibility Checker</h1>
+      <p class="subtitle">Paste a headline or article. The model scores how
+      credible it looks, shows the words that influenced it, and rates the
+      clickbait level.</p>
+    </header>
+
+    <section class="card">
+      <label for="news-text">News text</label>
+      <textarea id="news-text" rows="7"
+        placeholder="Paste a news headline or article here..."></textarea>
+      <div class="row">
+        <button id="analyze-btn" class="primary">Check credibility</button>
+        <button id="sample-real" class="ghost">Try a real-style sample</button>
+        <button id="sample-fake" class="ghost">Try a fake-style sample</button>
+      </div>
+      <p id="error" class="error" hidden></p>
+    </section>
+
+    <section id="result" class="card" hidden>
+      <div class="verdict-row">
+        <div>
+          <div id="verdict" class="verdict"></div>
+          <div id="probabilities" class="muted"></div>
+        </div>
+        <div class="score-box">
+          <div id="credibility-score" class="score"></div>
+          <div class="muted">credibility / 100</div>
+        </div>
+      </div>
+      <div class="bar"><div id="credibility-bar" class="bar-fill"></div></div>
+
+      <div class="grid">
+        <div>
+          <h3>Signals toward real</h3>
+          <div id="signals-real" class="chips"></div>
+        </div>
+        <div>
+          <h3>Signals toward fake</h3>
+          <div id="signals-fake" class="chips"></div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div>
+          <h3>Clickbait score</h3>
+          <p><span id="clickbait-score" class="big"></span> / 100</p>
+          <p id="sensational" class="muted"></p>
+        </div>
+        <div>
+          <h3>Readability</h3>
+          <ul id="readability" class="stats"></ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="muted">
+      TF-IDF + Logistic Regression, trained on a bundled demonstration
+      dataset. A score is a prompt to verify the source, not proof.
+      Model details: <a href="/api/model-info">/api/model-info</a>
+    </footer>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
